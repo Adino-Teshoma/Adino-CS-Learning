@@ -1,0 +1,618 @@
+/*
+import javafx.application.Application;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.Scene;
+import javafx.scene.control.*;
+import javafx.scene.layout.*;
+import javafx.stage.Stage;
+import javafx.beans.property.*;
+import java.time.LocalDate;
+import java.util.UUID;
+
+public class AirlineReservationSystem extends Application {
+
+    private ObservableList<Flight> allFlights =
+            FXCollections.observableArrayList();
+
+    private ObservableList<Flight> displayedFlights =
+            FXCollections.observableArrayList();
+
+    private TableView<Flight> flightTable;
+
+    private ComboBox<String> departureBox;
+    private ComboBox<String> destinationBox;
+
+    private DatePicker datePicker;
+
+    private TextField passengerNameField;
+    private TextField phoneField;
+
+    private TextArea ticketArea;
+    private Label messageLabel;
+
+    // Add sample flights
+    private void loadFlights() {
+
+        LocalDate tomorrow = LocalDate.now().plusDays(1);
+
+        allFlights.addAll(
+                new Flight("FL001", "Ethiopian Airlines",
+                        "Addis Ababa", "Jinka",
+                        tomorrow, 50, 3500),
+
+                new Flight("FL002", "Ethiopian Airlines",
+                        "Addis Ababa", "Hawassa",
+                        tomorrow, 40, 2800),
+
+                new Flight("FL003", "Sample Airways",
+                        "Addis Ababa", "Bahir Dar",
+                        tomorrow, 35, 3000),
+
+                new Flight("FL004", "Sample Airways",
+                        "Addis Ababa", "Jinka",
+                        tomorrow.plusDays(1), 30, 3200),
+
+                new Flight("FL005", "Sample Airways",
+                        "Hawassa", "Addis Ababa",
+                        tomorrow, 25, 2800)
+        );
+
+        displayedFlights.setAll(allFlights);
+    }
+
+    @Override
+    public void start(Stage stage) {
+
+        loadFlights();
+
+        // Main title
+        Label title = new Label("AIRLINE RESERVATION SYSTEM");
+
+        title.setStyle(
+                "-fx-font-size: 25px;" +
+                        "-fx-font-weight: bold;" +
+                        "-fx-text-fill: white;"
+        );
+
+        Label subtitle = new Label(
+                "Search Flights and Book Your Ticket"
+        );
+
+        subtitle.setStyle("-fx-text-fill: white;");
+
+        VBox header = new VBox(8, title, subtitle);
+
+        header.setAlignment(Pos.CENTER);
+        header.setPadding(new Insets(20));
+        header.setStyle("-fx-background-color: #17365D;");
+
+        // Search components
+        departureBox = new ComboBox<>();
+
+        departureBox.getItems().addAll(
+                "Addis Ababa", "Jinka",
+                "Hawassa", "Bahir Dar"
+        );
+
+        departureBox.setPromptText("Departure");
+
+        destinationBox = new ComboBox<>();
+
+        destinationBox.getItems().addAll(
+                "Addis Ababa", "Jinka",
+                "Hawassa", "Bahir Dar"
+        );
+
+        destinationBox.setPromptText("Destination");
+
+        datePicker = new DatePicker(
+                LocalDate.now().plusDays(1)
+        );
+
+        Button searchButton = new Button("Search Flights");
+
+        Button resetButton = new Button("Reset");
+
+        searchButton.setOnAction(event -> searchFlights());
+
+        resetButton.setOnAction(event -> resetSearch());
+
+        // Search layout
+        GridPane searchLayout = new GridPane();
+
+        searchLayout.setHgap(12);
+        searchLayout.setVgap(12);
+        searchLayout.setPadding(new Insets(15));
+
+        searchLayout.add(new Label("From:"), 0, 0);
+        searchLayout.add(departureBox, 1, 0);
+
+        searchLayout.add(new Label("To:"), 2, 0);
+        searchLayout.add(destinationBox, 3, 0);
+
+        searchLayout.add(new Label("Date:"), 4, 0);
+        searchLayout.add(datePicker, 5, 0);
+
+        searchLayout.add(searchButton, 1, 1);
+        searchLayout.add(resetButton, 2, 1);
+
+        // Flight table
+        flightTable = new TableView<>();
+
+        flightTable.setItems(displayedFlights);
+
+        TableColumn<Flight, String> idColumn =
+                new TableColumn<>("Flight ID");
+
+        idColumn.setCellValueFactory(
+                cell -> cell.getValue().flightIdProperty()
+        );
+
+        TableColumn<Flight, String> airlineColumn =
+                new TableColumn<>("Airline");
+
+        airlineColumn.setCellValueFactory(
+                cell -> cell.getValue().airlineProperty()
+        );
+
+        TableColumn<Flight, String> fromColumn =
+                new TableColumn<>("Departure");
+
+        fromColumn.setCellValueFactory(
+                cell -> cell.getValue().departureProperty()
+        );
+
+        TableColumn<Flight, String> toColumn =
+                new TableColumn<>("Destination");
+
+        toColumn.setCellValueFactory(
+                cell -> cell.getValue().destinationProperty()
+        );
+
+        TableColumn<Flight, String> dateColumn =
+                new TableColumn<>("Date");
+
+        dateColumn.setCellValueFactory(
+                cell -> cell.getValue().dateProperty()
+        );
+
+        TableColumn<Flight, Number> seatsColumn =
+                new TableColumn<>("Available Seats");
+
+        seatsColumn.setCellValueFactory(
+                cell -> cell.getValue().seatsProperty()
+        );
+
+        TableColumn<Flight, Number> priceColumn =
+                new TableColumn<>("Price");
+
+        priceColumn.setCellValueFactory(
+                cell -> cell.getValue().priceProperty()
+        );
+
+        flightTable.getColumns().addAll(
+                idColumn,
+                airlineColumn,
+                fromColumn,
+                toColumn,
+                dateColumn,
+                seatsColumn,
+                priceColumn
+        );
+
+        flightTable.setColumnResizePolicy(
+                TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN
+        );
+
+        Label flightTitle = new Label("AVAILABLE FLIGHTS");
+
+        flightTitle.setStyle(
+                "-fx-font-size: 18px;" +
+                        "-fx-font-weight: bold;"
+        );
+
+        VBox flightSection = new VBox(
+                10, flightTitle, flightTable
+        );
+
+        flightSection.setPadding(new Insets(15));
+
+        // Passenger information
+        Label passengerTitle =
+                new Label("PASSENGER INFORMATION");
+
+        passengerTitle.setStyle(
+                "-fx-font-size: 18px;" +
+                        "-fx-font-weight: bold;"
+        );
+
+        passengerNameField = new TextField();
+
+        passengerNameField.setPromptText(
+                "Enter passenger full name"
+        );
+
+        phoneField = new TextField();
+
+        phoneField.setPromptText(
+                "Enter phone number"
+        );
+
+        GridPane passengerLayout = new GridPane();
+
+        passengerLayout.setHgap(12);
+        passengerLayout.setVgap(12);
+
+        passengerLayout.add(
+                new Label("Passenger Name:"), 0, 0
+        );
+
+        passengerLayout.add(
+                passengerNameField, 1, 0
+        );
+
+        passengerLayout.add(
+                new Label("Phone Number:"), 2, 0
+        );
+
+        passengerLayout.add(
+                phoneField, 3, 0
+        );
+
+        // Booking button
+        Button bookButton = new Button("Book Ticket");
+
+        Button clearButton = new Button("Clear Fields");
+
+        bookButton.setOnAction(event -> bookTicket());
+
+        clearButton.setOnAction(event -> clearFields());
+
+        HBox buttonLayout = new HBox(
+                15, bookButton, clearButton
+        );
+
+        buttonLayout.setAlignment(Pos.CENTER);
+
+        messageLabel = new Label(
+                "Select a flight to book your ticket."
+        );
+
+        messageLabel.setStyle(
+                "-fx-text-fill: #17365D;" +
+                        "-fx-font-weight: bold;"
+        );
+
+        // Ticket confirmation
+        Label ticketTitle =
+                new Label("BOOKING CONFIRMATION");
+
+        ticketTitle.setStyle(
+                "-fx-font-size: 17px;" +
+                        "-fx-font-weight: bold;"
+        );
+
+        ticketArea = new TextArea();
+
+        ticketArea.setPromptText(
+                "Your booking confirmation will appear here..."
+        );
+
+        ticketArea.setEditable(false);
+
+        ticketArea.setPrefRowCount(6);
+
+        VBox bottomLayout = new VBox(
+                12,
+                passengerTitle,
+                passengerLayout,
+                buttonLayout,
+                messageLabel,
+                ticketTitle,
+                ticketArea
+        );
+
+        bottomLayout.setPadding(new Insets(15));
+
+        // Main layout
+        BorderPane root = new BorderPane();
+
+        root.setTop(new VBox(header, searchLayout));
+
+        root.setCenter(flightSection);
+
+        root.setBottom(bottomLayout);
+
+        root.setStyle("-fx-background-color: #F4F7FB;");
+
+        // Create scene
+        Scene scene = new Scene(root, 1050, 780);
+
+        stage.setTitle("Airline Reservation System");
+
+        stage.setScene(scene);
+
+        stage.show();
+    }
+
+    // Search flights
+    private void searchFlights() {
+
+        String from = departureBox.getValue();
+
+        String to = destinationBox.getValue();
+
+        LocalDate date = datePicker.getValue();
+
+        if (from == null || to == null || date == null) {
+
+            messageLabel.setText(
+                    "Please select departure, destination and date."
+            );
+
+            return;
+        }
+
+        if (from.equals(to)) {
+
+            messageLabel.setText(
+                    "Departure and destination cannot be the same."
+            );
+
+            return;
+        }
+
+        displayedFlights.clear();
+
+        for (Flight flight : allFlights) {
+
+            if (flight.getDeparture().equals(from)
+                    && flight.getDestination().equals(to)
+                    && flight.getDate().equals(date)
+                    && flight.getSeats() > 0) {
+
+                displayedFlights.add(flight);
+            }
+        }
+
+        messageLabel.setText(
+                displayedFlights.size()
+                        + " flight(s) found."
+        );
+    }
+
+    // Book selected flight
+    private void bookTicket() {
+
+        Flight selectedFlight =
+                flightTable.getSelectionModel().getSelectedItem();
+
+        String passengerName =
+                passengerNameField.getText().trim();
+
+        String phone =
+                phoneField.getText().trim();
+
+        if (selectedFlight == null) {
+
+            messageLabel.setText(
+                    "Please select a flight from the table."
+            );
+
+            return;
+        }
+
+        if (passengerName.isEmpty() || phone.isEmpty()) {
+
+            messageLabel.setText(
+                    "Please enter passenger name and phone number."
+            );
+
+            return;
+        }
+
+        if (!phone.matches("[0-9]{7,15}")) {
+
+            messageLabel.setText(
+                    "Enter a valid phone number (7-15 digits)."
+            );
+
+            return;
+        }
+
+        if (selectedFlight.getSeats() <= 0) {
+
+            messageLabel.setText(
+                    "Sorry, no seats are available."
+            );
+
+            return;
+        }
+
+        // Reduce available seats
+        selectedFlight.setSeats(
+                selectedFlight.getSeats() - 1
+        );
+
+        flightTable.refresh();
+
+        // Generate booking ID
+        String bookingId =
+                "BK-" + UUID.randomUUID()
+                        .toString()
+                        .substring(0, 8)
+                        .toUpperCase();
+
+        // Generate ticket
+        String ticket =
+                "========== AIRLINE TICKET ==========\n\n" +
+                        "Booking ID: " + bookingId + "\n" +
+                        "Passenger: " + passengerName + "\n" +
+                        "Phone: " + phone + "\n\n" +
+                        "Flight ID: " + selectedFlight.getFlightId() + "\n" +
+                        "Airline: " + selectedFlight.getAirline() + "\n" +
+                        "From: " + selectedFlight.getDeparture() + "\n" +
+                        "To: " + selectedFlight.getDestination() + "\n" +
+                        "Date: " + selectedFlight.getDate() + "\n" +
+                        "Price: " + selectedFlight.getPrice() + "\n\n" +
+                        "Status: BOOKING CONFIRMED\n" +
+                        "====================================";
+
+        ticketArea.setText(ticket);
+
+        messageLabel.setText(
+                "Ticket booked successfully!"
+        );
+
+        clearPassengerFields();
+    }
+
+    // Reset flight search
+    private void resetSearch() {
+
+        departureBox.setValue(null);
+
+        destinationBox.setValue(null);
+
+        datePicker.setValue(
+                LocalDate.now().plusDays(1)
+        );
+
+        displayedFlights.setAll(allFlights);
+
+        messageLabel.setText(
+                "Search has been reset."
+        );
+    }
+
+    // Clear all input fields
+    private void clearFields() {
+
+        clearPassengerFields();
+
+        ticketArea.clear();
+
+        messageLabel.setText(
+                "Fields cleared."
+        );
+    }
+
+    private void clearPassengerFields() {
+
+        passengerNameField.clear();
+
+        phoneField.clear();
+    }
+
+    // Flight model class
+    public static class Flight {
+
+        private final StringProperty flightId;
+
+        private final StringProperty airline;
+
+        private final StringProperty departure;
+
+        private final StringProperty destination;
+
+        private final StringProperty date;
+
+        private final IntegerProperty seats;
+
+        private final DoubleProperty price;
+
+        public Flight(
+                String flightId,
+                String airline,
+                String departure,
+                String destination,
+                LocalDate date,
+                int seats,
+                double price
+        ) {
+
+            this.flightId = new SimpleStringProperty(flightId);
+
+            this.airline = new SimpleStringProperty(airline);
+
+            this.departure = new SimpleStringProperty(departure);
+
+            this.destination = new SimpleStringProperty(destination);
+
+            this.date = new SimpleStringProperty(date.toString());
+
+            this.seats = new SimpleIntegerProperty(seats);
+
+            this.price = new SimpleDoubleProperty(price);
+        }
+
+        public String getFlightId() {
+            return flightId.get();
+        }
+
+        public StringProperty flightIdProperty() {
+            return flightId;
+        }
+
+        public String getAirline() {
+            return airline.get();
+        }
+
+        public StringProperty airlineProperty() {
+            return airline;
+        }
+
+        public String getDeparture() {
+            return departure.get();
+        }
+
+        public StringProperty departureProperty() {
+            return departure;
+        }
+
+        public String getDestination() {
+            return destination.get();
+        }
+
+        public StringProperty destinationProperty() {
+            return destination;
+        }
+
+        public String getDate() {
+            return date.get();
+        }
+
+        public StringProperty dateProperty() {
+            return date;
+        }
+
+        public int getSeats() {
+            return seats.get();
+        }
+
+        public void setSeats(int seats) {
+            this.seats.set(seats);
+        }
+
+        public IntegerProperty seatsProperty() {
+            return seats;
+        }
+
+        public double getPrice() {
+            return price.get();
+        }
+
+        public DoubleProperty priceProperty() {
+            return price;
+        }
+    }
+
+    public static void main(String[] args) {
+
+        launch(args);
+    }
+}
+
