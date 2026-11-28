@@ -1,0 +1,222 @@
+
+import javafx.application.Application;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.Scene;
+import javafx.scene.control.*;
+import javafx.scene.layout.*;
+import javafx.stage.Stage;
+
+public class ATMSimulationSystem extends Application {
+
+    // Demo account information
+    private final String correctPIN = "1234";
+    private double balance = 5000.00;
+
+    // GUI components
+    private Label messageLabel;
+    private Label balanceLabel;
+    private TextField amountField;
+    private TextArea transactionArea;
+
+    @Override
+    public void start(Stage stage) {
+
+        // Create PIN input
+        Label title = new Label("ATM SIMULATION SYSTEM");
+        Label pinLabel = new Label("Enter your PIN:");
+
+        PasswordField pinField = new PasswordField();
+        pinField.setPromptText("Enter demo PIN");
+
+        Button loginButton = new Button("Login");
+        Label loginMessage = new Label();
+
+        // Login button event
+        loginButton.setOnAction(event -> {
+
+            String enteredPIN = pinField.getText();
+
+            if (enteredPIN.equals(correctPIN)) {
+                showATM(stage);
+            } else {
+                loginMessage.setText("Incorrect PIN. Try again.");
+            }
+        });
+
+        // Arrange login components
+        VBox loginLayout = new VBox(15);
+        loginLayout.setAlignment(Pos.CENTER);
+        loginLayout.setPadding(new Insets(25));
+
+        loginLayout.getChildren().addAll(
+                title, pinLabel, pinField, loginButton, loginMessage
+        );
+
+        // Create login scene
+        Scene scene = new Scene(loginLayout, 450, 350);
+
+        stage.setTitle("ATM Simulation System");
+        stage.setScene(scene);
+        stage.show();
+    }
+
+    // Display the main ATM screen
+    private void showATM(Stage stage) {
+
+        Label title = new Label("ATM DASHBOARD");
+
+        balanceLabel = new Label();
+        updateBalance();
+
+        amountField = new TextField();
+        amountField.setPromptText("Enter amount");
+
+        Button depositButton = new Button("Deposit");
+        Button withdrawButton = new Button("Withdraw");
+        Button checkButton = new Button("Check Balance");
+        Button clearButton = new Button("Clear");
+        Button exitButton = new Button("Exit");
+
+        messageLabel = new Label("Welcome! Select an operation.");
+
+        transactionArea = new TextArea();
+        transactionArea.setPromptText("Transaction history...");
+        transactionArea.setEditable(false);
+        transactionArea.setPrefRowCount(6);
+
+        // Deposit button event
+        depositButton.setOnAction(event -> deposit());
+
+        // Withdraw button event
+        withdrawButton.setOnAction(event -> withdraw());
+
+        // Check balance button event
+        checkButton.setOnAction(event -> {
+            updateBalance();
+            messageLabel.setText("Your balance is displayed above.");
+        });
+
+        // Clear button event
+        clearButton.setOnAction(event -> {
+            amountField.clear();
+            messageLabel.setText("Amount field cleared.");
+        });
+
+        // Exit button event
+        exitButton.setOnAction(event -> stage.close());
+
+        // Arrange buttons
+        GridPane buttonGrid = new GridPane();
+        buttonGrid.setHgap(10);
+        buttonGrid.setVgap(10);
+        buttonGrid.setAlignment(Pos.CENTER);
+
+        buttonGrid.add(depositButton, 0, 0);
+        buttonGrid.add(withdrawButton, 1, 0);
+        buttonGrid.add(checkButton, 0, 1);
+        buttonGrid.add(clearButton, 1, 1);
+
+        // Arrange all ATM components
+        VBox layout = new VBox(15);
+        layout.setAlignment(Pos.CENTER);
+        layout.setPadding(new Insets(20));
+
+        layout.getChildren().addAll(
+                title,
+                balanceLabel,
+                amountField,
+                buttonGrid,
+                messageLabel,
+                new Label("Transaction History"),
+                transactionArea,
+                exitButton
+        );
+
+        // Create ATM scene
+        Scene scene = new Scene(layout, 500, 600);
+
+        stage.setTitle("ATM Dashboard");
+        stage.setScene(scene);
+        stage.show();
+    }
+
+    // Deposit money
+    private void deposit() {
+
+        double amount = getAmount();
+
+        if (amount > 0) {
+            balance += amount;
+
+            updateBalance();
+
+            messageLabel.setText("Deposit successful!");
+
+            transactionArea.appendText(
+                    "Deposited: " + amount + "\n"
+            );
+
+            amountField.clear();
+        }
+    }
+
+    // Withdraw money
+    private void withdraw() {
+
+        double amount = getAmount();
+
+        if (amount > 0) {
+
+            if (amount <= balance) {
+
+                balance -= amount;
+
+                updateBalance();
+
+                messageLabel.setText("Withdrawal successful!");
+
+                transactionArea.appendText(
+                        "Withdrawn: " + amount + "\n"
+                );
+
+                amountField.clear();
+
+            } else {
+                messageLabel.setText("Insufficient balance!");
+            }
+        }
+    }
+
+    // Read and validate the amount
+    private double getAmount() {
+
+        try {
+            double amount = Double.parseDouble(amountField.getText());
+
+            if (amount <= 0) {
+                messageLabel.setText("Enter an amount greater than zero.");
+                return 0;
+            }
+
+            return amount;
+
+        } catch (NumberFormatException e) {
+
+            messageLabel.setText("Please enter a valid number.");
+            return 0;
+        }
+    }
+
+    // Update displayed balance
+    private void updateBalance() {
+
+        balanceLabel.setText(
+                String.format("Available Balance: %.2f", balance)
+        );
+    }
+
+    public static void main(String[] args) {
+        launch(args);
+    }
+}
