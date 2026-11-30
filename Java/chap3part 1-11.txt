@@ -86,12 +86,7 @@ public class Part1 extends Application {
             System.out.println("Welcome " + name);
         });
 
-        VBox formRoot = new VBox(10,
-                label1, tf1,
-                label2, tf2,
-                genderBox, langBox, cb,
-                ta, btn
-        );
+        VBox formRoot = new VBox(10,  label1, tf1,label2, tf2, genderBox, langBox, cb, ta, btn );
         formRoot.setPadding(new Insets(15));
 
         // PART 10: Menu & MenuBar
@@ -108,7 +103,6 @@ public class Part1 extends Application {
         MenuItem menuItemSaveAs = new MenuItem("Save As");
         MenuItem menuItemSave = new MenuItem("Save");
 
-        // Fixed: Added MenuItems to File menu and Menus to MenuBar
         menuFile.getItems().addAll(menuItemNew, menuItemOpen, menuItemNewWin, menuItemSave, menuItemSaveAs);
         menuBar.getMenus().addAll(menuFile, menuEdit, menuFormat, menuView, menuHelp);
 
