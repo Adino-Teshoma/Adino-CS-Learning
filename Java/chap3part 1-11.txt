@@ -1,0 +1,195 @@
+import javafx.application.Application;
+import javafx.geometry.Insets;
+import javafx.scene.Scene;
+import javafx.scene.control.*;
+import javafx.scene.layout.*;
+import javafx.stage.Stage;
+
+public class Part1 extends Application {
+
+    @Override
+    public void start(Stage stage) {
+
+        // PART 1: VBox with Label, TextField, Button
+        Label label = new Label("Welcome to learning JavaFX");
+        TextField tf = new TextField();
+        tf.setPromptText("Type something here...");
+        Button bt = new Button("Click Me");
+        bt.setOnAction(e -> label.setText("Hello, " + tf.getText()));
+        VBox root = new VBox(10, label, tf, bt);
+        root.setPadding(new Insets(15));
+        // PART 2: FlowPane & HBox
+        Button bt1 = new Button("JavaFX");
+        Button bt2 = new Button("HTML");
+        Button bt3 = new Button("SE");
+        FlowPane flowPane = new FlowPane(15, 15);
+        flowPane.setPadding(new Insets(15));
+        flowPane.getChildren().addAll(bt1, bt2, bt3);
+
+        // PART 3: BorderPane
+        BorderPane border = new BorderPane();
+        border.setTop(new Button("TOP"));
+        border.setBottom(new Button("Bottom"));
+        border.setLeft(new Button("Left"));
+        border.setRight(new Button("Right"));
+        border.setCenter(new Button("Center"));
+
+        // PART 4: GridPane
+        GridPane grid = new GridPane();
+        grid.setPadding(new Insets(15));
+        grid.setHgap(20); // Reduced slightly so buttons fit nicely
+        grid.setVgap(20);
+
+        grid.add(new Button("One"), 0, 0);
+        grid.add(new Button("Two"), 1, 0);
+        grid.add(new Button("Three"), 0, 1);
+        grid.add(new Button("Four"), 1, 1);
+
+        // PART 5, 6, 7, 8, 9: Form & Input Controls
+        Label label1 = new Label("Username:");
+        TextField tf1 = new TextField();
+        tf1.setPromptText("Enter Your Name");
+
+        Label label2 = new Label("Password:");
+        PasswordField tf2 = new PasswordField();
+        tf2.setPromptText("Enter Your Password");
+        Button btn = new Button("Login");
+
+        // Part 6: TextArea
+        TextArea ta = new TextArea();
+        ta.setPromptText("Enter bio or notes...");
+        ta.setPrefRowCount(3);
+
+        // Part 7: RadioButton
+        RadioButton rb1 = new RadioButton("Male");
+        RadioButton rb2 = new RadioButton("Female");
+        ToggleGroup group = new ToggleGroup();
+        rb1.setToggleGroup(group);
+        rb2.setToggleGroup(group);
+        HBox genderBox = new HBox(15, rb1, rb2);
+
+        // Part 8: CheckBox
+        CheckBox cb1 = new CheckBox("Java");
+        CheckBox cb2 = new CheckBox("SE");
+        CheckBox cb3 = new CheckBox("C++");
+        cb1.setOnAction(event -> System.out.println("Java selected: " + cb1.isSelected()));
+        HBox langBox = new HBox(15, cb1, cb2, cb3);
+
+        // Part 9: ChoiceBox
+        ChoiceBox<String> cb = new ChoiceBox<>();
+        cb.getItems().addAll("One", "Two", "Three");
+        cb.setValue("One");
+
+        // Login button action
+        btn.setOnAction(actionEvent -> {
+            String name = tf1.getText();
+            System.out.println("Welcome " + name);
+        });
+
+        VBox formRoot = new VBox(10,
+                label1, tf1,
+                label2, tf2,
+                genderBox, langBox, cb,
+                ta, btn
+        );
+        formRoot.setPadding(new Insets(15));
+
+        // PART 10: Menu & MenuBar
+        MenuBar menuBar = new MenuBar();
+        Menu menuFile = new Menu("File");
+        Menu menuEdit = new Menu("Edit");
+        Menu menuFormat = new Menu("Format");
+        Menu menuView = new Menu("View");
+        Menu menuHelp = new Menu("Help");
+
+        MenuItem menuItemNew = new MenuItem("New");
+        MenuItem menuItemOpen = new MenuItem("Open");
+        MenuItem menuItemNewWin = new MenuItem("New Window");
+        MenuItem menuItemSaveAs = new MenuItem("Save As");
+        MenuItem menuItemSave = new MenuItem("Save");
+
+        // Fixed: Added MenuItems to File menu and Menus to MenuBar
+        menuFile.getItems().addAll(menuItemNew, menuItemOpen, menuItemNewWin, menuItemSave, menuItemSaveAs);
+        menuBar.getMenus().addAll(menuFile, menuEdit, menuFormat, menuView, menuHelp);
+
+        // PART 11: Simple Calculator
+        TextField num1 = new TextField();
+        num1.setPromptText("Enter the first number");
+
+        TextField num2 = new TextField();
+        num2.setPromptText("Enter the second number");
+
+        Label result = new Label("Result shows here.");
+
+        Button add = new Button("+");
+        Button subt = new Button("-");
+        Button mult = new Button("*");
+        Button divi = new Button("/");
+
+        add.setOnAction(e -> calculate(num1, num2, result, "+"));
+        subt.setOnAction(e -> calculate(num1, num2, result, "-"));
+        mult.setOnAction(e -> calculate(num1, num2, result, "*"));
+        divi.setOnAction(e -> calculate(num1, num2, result, "/"));
+
+        HBox calcButtons = new HBox(10, add, subt, mult, divi);
+        VBox calcRoot = new VBox(12, num1, num2, calcButtons, result);
+        calcRoot.setPadding(new Insets(15));
+
+        // TAB PANE & MAIN LAYOUT
+
+        TabPane tabPane = new TabPane();
+        Tab tab1 = new Tab("1. VBox", root);
+        Tab tab2 = new Tab("2. FlowPane", flowPane);
+        Tab tab3 = new Tab("3. BorderPane", border);
+        Tab tab4 = new Tab("4. GridPane", grid);
+        Tab tab5 = new Tab("5-9. Form Controls", new ScrollPane(formRoot));
+        Tab tab6 = new Tab("11. Calculator", calcRoot);
+
+        for (Tab t : new Tab[]{tab1, tab2, tab3, tab4, tab5, tab6}) {
+            t.setClosable(false);
+        }
+
+        tabPane.getTabs().addAll(tab1, tab2, tab3, tab4, tab5, tab6);
+
+        // Put MenuBar at the top and TabPane in the center
+        BorderPane mainLayout = new BorderPane();
+        mainLayout.setTop(menuBar);
+        mainLayout.setCenter(tabPane);
+
+        Scene mainScene = new Scene(mainLayout, 550, 420);
+        stage.setTitle("JavaFX Layout Practice");
+        stage.setScene(mainScene);
+        stage.show();
+    }
+
+    // Helper method to safely parse numbers and prevent crashes on empty/invalid input
+    private void calculate(TextField n1, TextField n2, Label resultLabel, String op) {
+        try {
+            double a = Double.parseDouble(n1.getText().trim());
+            double b = Double.parseDouble(n2.getText().trim());
+            double res = 0;
+
+            switch (op) {
+                case "+": res = a + b; break;
+                case "-": res = a - b; break;
+                case "*": res = a * b; break;
+                case "/":
+                    if (b == 0) {
+                        resultLabel.setText("Error: Cannot divide by zero");
+                        return;
+                    }
+                    res = a / b;
+                    break;
+            }
+            resultLabel.setText("Result: " + res);
+        } catch (NumberFormatException ex) {
+            resultLabel.setText("Error: Please enter valid numbers");
+        }
+    }
+
+     
+
+    public static void main(String[] args) {
+        launch(args);
+    }
+}
