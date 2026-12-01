@@ -99,7 +99,6 @@ public class app extends Application {
         grid.add(sub, 3, 2);
         grid.add(multi, 4, 2);
 
-
         grid.add(line, 1, 5);
         grid.add(circle, 1, 6);
         grid.add(rect, 1, 8);
@@ -109,7 +108,6 @@ public class app extends Application {
         grid.add(polyline, 1, 12);
         grid.add(cubic, 1, 13);
         grid.add(quad, 1, 14);
-
 
         grid.add(div, 5, 2);
         grid.add(tf3, 1, 2);
@@ -128,7 +126,6 @@ public class app extends Application {
             String s = String.valueOf(sum);
             tf3.setText("output = "+sum);
             tf3.setText(s);
-
 
         });
         // the subtraction of two number
@@ -175,14 +172,6 @@ public class app extends Application {
         stage.setScene(scene);
         stage.show();
     }
-
-
-
-
-
-
-
-
 
 
     public static void main(String[] args) {
