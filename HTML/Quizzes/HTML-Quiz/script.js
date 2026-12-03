@@ -363,3 +363,100 @@ const questions = [
         answer: 2
     }
 ];
+
+// DISPLAY ALL QUESTIONS
+const quiz = document.getElementById("quiz");
+const quizForm = document.getElementById("quizForm");
+const result = document.getElementById("result");
+
+// Show questions on the webpage
+function loadQuiz() {
+    quiz.innerHTML = "";
+
+    questions.forEach((q, index) => {
+        const questionBox = document.createElement("div");
+        questionBox.className = "question";
+
+        const questionTitle = document.createElement("h3");
+        questionTitle.textContent = q.question;
+        questionBox.appendChild(questionTitle);
+
+        q.options.forEach((option, optionIndex) => {
+            const label = document.createElement("label");
+            label.className = "option";
+
+            const radio = document.createElement("input");
+            radio.type = "radio";
+            radio.name = "question" + index;
+            radio.value = optionIndex;
+
+            const optionText = document.createElement("span");
+            optionText.textContent =
+                String.fromCharCode(65 + optionIndex) + ") " + option;
+
+            label.appendChild(radio);
+            label.appendChild(optionText);
+
+            questionBox.appendChild(label);
+            questionBox.appendChild(document.createElement("br"));
+        });
+
+        quiz.appendChild(questionBox);
+    });
+}
+
+// Check answers
+quizForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    let score = 0;
+    let unanswered = [];
+
+    questions.forEach((q, index) => {
+        const selected = document.querySelector(
+            'input[name="question' + index + '"]:checked'
+        );
+
+        if (!selected) {
+            unanswered.push(index + 1);
+        } else if (Number(selected.value) === q.answer) {
+            score++;
+        }
+    });
+
+    if (unanswered.length > 0) {
+        result.textContent =
+            "Please answer all questions. Unanswered: " +
+            unanswered.join(", ");
+        return;
+    }
+
+    const percentage = (score / questions.length) * 100;
+
+    result.textContent =
+        "Your Score: " + score + " / " + questions.length +
+        " | Percentage: " + percentage.toFixed(2) + "%";
+
+    document.querySelectorAll('input[type="radio"]').forEach(input => {
+        input.disabled = true;
+    });
+
+    document.getElementById("retry").hidden = false;
+});
+
+// Restart examination
+function restartQuiz() {
+    quizForm.reset();
+    result.textContent = "";
+    loadQuiz();
+    document.getElementById("retry").hidden = true;
+
+    window.scrollTo(0, 0);
+}
+
+// Make restartQuiz available to the HTML button
+window.restartQuiz = restartQuiz;
+
+// Load questions when the page opens
+loadQuiz();
+
