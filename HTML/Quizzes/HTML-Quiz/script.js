@@ -1,5 +1,3 @@
-
-
 const questions = [
     // CHAPTER 1: INTRODUCTION TO HTML
     {
@@ -405,12 +403,13 @@ function loadQuiz() {
     });
 }
 
-// Check answers
+// Check answers after submission
 quizForm.addEventListener("submit", function(event) {
     event.preventDefault();
 
     let score = 0;
     let unanswered = [];
+    const userAnswers = [];
 
     questions.forEach((q, index) => {
         const selected = document.querySelector(
@@ -419,8 +418,13 @@ quizForm.addEventListener("submit", function(event) {
 
         if (!selected) {
             unanswered.push(index + 1);
-        } else if (Number(selected.value) === q.answer) {
-            score++;
+            userAnswers.push(null);
+        } else {
+            const chosenIndex = Number(selected.value);
+            userAnswers.push(chosenIndex);
+            if (chosenIndex === q.answer) {
+                score++;
+            }
         }
     });
 
@@ -433,15 +437,41 @@ quizForm.addEventListener("submit", function(event) {
 
     const percentage = (score / questions.length) * 100;
 
-    result.textContent =
-        "Your Score: " + score + " / " + questions.length +
-        " | Percentage: " + percentage.toFixed(2) + "%";
+    result.innerHTML =
+        "<h2>Exam Result</h2>" +
+        "<h3>Your Score: " + score + " / " + questions.length + "</h3>" +
+        "<h3>Percentage: " + percentage.toFixed(2) + "%</h3>";
 
-    document.querySelectorAll('input[type="radio"]').forEach(input => {
-        input.disabled = true;
+    // Display correct answers
+    questions.forEach((q, index) => {
+        const isCorrect = userAnswers[index] === q.answer;
+        const selectedAnswer = q.options[userAnswers[index]];
+        const correctAnswer = q.options[q.answer];
+
+        const review = document.createElement("p");
+        review.className = isCorrect ? "review-item correct" : "review-item wrong";
+        review.textContent =
+            (index + 1) +
+            ". " +
+            (isCorrect ? "Correct" : "Incorrect") +
+            " — Your answer: " +
+            selectedAnswer +
+            " | Correct answer: " +
+            correctAnswer;
+
+        result.appendChild(review);
+
+        document.querySelectorAll(
+            'input[name="question' + index + '"]'
+        ).forEach(input => {
+            input.disabled = true;
+        });
     });
 
-    document.getElementById("retry").hidden = false;
+    const retryBtn = document.getElementById("retry");
+    if (retryBtn) {
+        retryBtn.hidden = false;
+    }
 });
 
 // Restart examination
@@ -449,7 +479,11 @@ function restartQuiz() {
     quizForm.reset();
     result.textContent = "";
     loadQuiz();
-    document.getElementById("retry").hidden = true;
+
+    const retryBtn = document.getElementById("retry");
+    if (retryBtn) {
+        retryBtn.hidden = true;
+    }
 
     window.scrollTo(0, 0);
 }
@@ -459,4 +493,3 @@ window.restartQuiz = restartQuiz;
 
 // Load questions when the page opens
 loadQuiz();
-
