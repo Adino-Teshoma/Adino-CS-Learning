@@ -1,364 +1,737 @@
 
+// ======================================
+// HTML ONLINE EXAMINATION
+// Total Questions: 70
+// ======================================
+
 const questions = [
+
     // CHAPTER 1: INTRODUCTION TO HTML
+
     {
         question: "1. What does HTML stand for?",
-        options: ["Hyperlinks and Text Markup Language", "HyperText Markup Language", "Home Tool Markup Language", "HyperText Machine Language"],
+        options: [
+            "A) Hyperlinks and Text Markup Language",
+            "B) HyperText Markup Language",
+            "C) Home Tool Markup Language",
+            "D) HyperText Machine Language"
+        ],
         answer: 1
     },
     {
         question: "2. HTML is best categorized as which type of language?",
-        options: ["Object-Oriented Programming Language", "Styling Language", "Markup Language", "Database Query Language"],
+        options: [
+            "A) Object-Oriented Programming Language",
+            "B) Styling Language",
+            "C) Markup Language",
+            "D) Database Query Language"
+        ],
         answer: 2
     },
     {
         question: "3. What is the primary purpose of <!DOCTYPE html>?",
-        options: ["It links an external CSS file", "It tells the browser to render the page in modern standards mode", "It creates a comment for developers", "It defines the page title"],
+        options: [
+            "A) It links an external CSS file",
+            "B) It tells the browser to render in modern standards mode",
+            "C) It creates a comment",
+            "D) It defines the page title"
+        ],
         answer: 1
     },
     {
-        question: "4. Which element acts as the root container of an HTML document?",
-        options: ["<body>", "<head>", "<html>", "<main>"],
+        question: "4. Which element is the root of an HTML document?",
+        options: ["A) <body>", "B) <head>", "C) <html>", "D) <main>"],
         answer: 2
     },
     {
-        question: "5. Where should metadata, <title>, and stylesheet links be placed?",
-        options: ["Inside <body>", "Inside <header>", "Inside <head>", "Inside <footer>"],
+        question: "5. Where should metadata and the title be placed?",
+        options: [
+            "A) Inside body",
+            "B) Inside header",
+            "C) Inside head",
+            "D) Inside footer"
+        ],
         answer: 2
     },
     {
-        question: "6. What tree structure does a browser build when parsing HTML?",
-        options: ["CSSOM", "DOM (Document Object Model)", "SQL Tree", "JSON Schema"],
+        question: "6. What tree structure does a browser build from HTML?",
+        options: [
+            "A) CSSOM",
+            "B) DOM (Document Object Model)",
+            "C) SQL Tree",
+            "D) JSON Schema"
+        ],
         answer: 1
     },
     {
-        question: "7. Which tag sets the character encoding to UTF-8?",
-        options: ["<encoding='UTF-8'>", "<meta charset='UTF-8'>", "<charset='UTF-8'>", "<head encoding='UTF-8'>"],
+        question: "7. Which tag sets character encoding to UTF-8?",
+        options: [
+            "A) <encoding='UTF-8'>",
+            "B) <meta charset='UTF-8'>",
+            "C) <charset='UTF-8'>",
+            "D) <head encoding='UTF-8'>"
+        ],
         answer: 1
     },
     {
-        question: "8. How do you write a valid comment in HTML?",
-        options: ["// This is a comment", "/* This is a comment */", "<!-- This is a comment -->", "# This is a comment"],
+        question: "8. How do you write a valid HTML comment?",
+        options: [
+            "A) // This is a comment",
+            "B) /* This is a comment */",
+            "C) <!-- This is a comment -->",
+            "D) # This is a comment"
+        ],
         answer: 2
     },
     {
         question: "9. What is the key difference between static and dynamic web pages?",
-        options: ["Static HTML cannot use CSS", "Static pages serve fixed files, while dynamic pages can update content using server code or JavaScript", "Dynamic pages do not use HTML", "Static HTML only works offline"],
+        options: [
+            "A) Static HTML cannot use CSS",
+            "B) Static pages serve fixed content, while dynamic pages can update content",
+            "C) Dynamic pages do not use HTML",
+            "D) Static HTML only works offline"
+        ],
         answer: 1
     },
     {
         question: "10. What does semantic HTML mean?",
-        options: ["Using only <div> and <span>", "Writing HTML in uppercase", "Using tags that describe the meaning and role of content", "Compressing HTML files"],
+        options: [
+            "A) Using only div and span",
+            "B) Writing HTML in uppercase",
+            "C) Using tags that describe content meaning and role",
+            "D) Compressing HTML files"
+        ],
         answer: 2
     },
 
     // CHAPTER 2: HTML ELEMENTS AND TAGS
+
     {
-        question: "11. Which of the following is a void element?",
-        options: ["<p>", "<div>", "<img>", "<section>"],
+        question: "11. Which is a void element?",
+        options: ["A) <p>", "B) <div>", "C) <img>", "D) <section>"],
         answer: 2
     },
     {
-        question: "12. Which element is a block-level element by default?",
-        options: ["<span>", "<a>", "<strong>", "<p>"],
+        question: "12. Which element is block-level by default?",
+        options: ["A) <span>", "B) <a>", "C) <strong>", "D) <p>"],
         answer: 3
     },
     {
-        question: "13. Which element is an inline element by default?",
-        options: ["<h1>", "<div>", "<span>", "<ul>"],
+        question: "13. Which element is inline by default?",
+        options: ["A) <h1>", "B) <div>", "C) <span>", "D) <ul>"],
         answer: 2
     },
     {
         question: "14. What is the semantic difference between <strong> and <b>?",
-        options: ["<strong> indicates importance, while <b> is mainly stylistic bolding", "<b> is larger than <strong>", "<strong> makes text italic", "There is no difference"],
+        options: [
+            "A) Strong indicates importance; b is stylistic bolding",
+            "B) B is larger",
+            "C) Strong makes text italic",
+            "D) There is no difference"
+        ],
         answer: 0
     },
     {
-        question: "15. Which tag represents stress emphasis?",
-        options: ["<i>", "<em>", "<u>", "<small>"],
+        question: "15. Which tag provides stress emphasis?",
+        options: ["A) <i>", "B) <em>", "C) <u>", "D) <small>"],
         answer: 1
     },
     {
-        question: "16. Which heading tag represents the highest level?",
-        options: ["<h6>", "<head>", "<h1>", "<header>"],
+        question: "16. Which heading represents the highest level?",
+        options: ["A) <h6>", "B) <head>", "C) <h1>", "D) <header>"],
         answer: 2
     },
     {
-        question: "17. Which attribute must have a unique value per HTML page?",
-        options: ["class", "id", "style", "title"],
+        question: "17. Which attribute should have a unique value per page?",
+        options: ["A) class", "B) id", "C) style", "D) title"],
         answer: 1
     },
     {
-        question: "18. Which tag preserves spaces, tabs, and line breaks?",
-        options: ["<p>", "<pre>", "<br>", "<code>"],
+        question: "18. Which tag preserves spaces and line breaks?",
+        options: ["A) <p>", "B) <pre>", "C) <br>", "D) <code>"],
         answer: 1
     },
     {
-        question: "19. Which HTML entity displays a less-than sign?",
-        options: ["&gt;", "&amp;", "&lt;", "&quot;"],
+        question: "19. Which entity displays a literal less-than sign?",
+        options: ["A) &gt;", "B) &amp;", "C) &lt;", "D) &quot;"],
         answer: 2
     },
     {
         question: "20. Which element is used for a long quotation?",
-        options: ["<q>", "<blockquote>", "<cite>", "<abbr>"],
+        options: ["A) <q>", "B) <blockquote>", "C) <cite>", "D) <abbr>"],
         answer: 1
     },
     {
-        question: "21. Which pair represents deleted and inserted text?",
-        options: ["<remove> and <add>", "<strike> and <u>", "<del> and <ins>", "<cut> and <paste>"],
+        question: "21. Which tags represent deleted and inserted text?",
+        options: [
+            "A) <remove> and <add>",
+            "B) <strike> and <u>",
+            "C) <del> and <ins>",
+            "D) <cut> and <paste>"
+        ],
         answer: 2
     },
     {
         question: "22. What does the hidden attribute do?",
-        options: ["Makes text white", "Prevents the browser from rendering the element", "Deletes the element from the DOM", "Disables JavaScript"],
+        options: [
+            "A) Makes text white",
+            "B) Prevents the element from being rendered",
+            "C) Deletes the element from DOM",
+            "D) Disables JavaScript"
+        ],
         answer: 1
     },
     {
         question: "23. What happens when HTML tags are improperly overlapped?",
-        options: ["The browser crashes", "The page refuses to load", "The browser attempts error recovery, possibly creating an unexpected DOM", "The text is deleted"],
+        options: [
+            "A) Browser crashes",
+            "B) Page refuses to load",
+            "C) Browser attempts error recovery",
+            "D) Text is deleted"
+        ],
         answer: 2
     },
     {
         question: "24. Which is a valid global HTML attribute?",
-        options: ["href", "src", "title", "colspan"],
+        options: ["A) href", "B) src", "C) title", "D) colspan"],
         answer: 2
     },
     {
         question: "25. Which element is a generic inline container?",
-        options: ["<div>", "<span>", "<section>", "<aside>"],
+        options: ["A) <div>", "B) <span>", "C) <section>", "D) <aside>"],
         answer: 1
     },
 
     // CHAPTER 3: LISTS AND TABLES
+
     {
-        question: "26. Which tag creates a bulleted list?",
-        options: ["<ol>", "<ul>", "<dl>", "<list>"],
+        question: "26. Which tag creates an unordered list?",
+        options: ["A) <ol>", "B) <ul>", "C) <dl>", "D) <list>"],
         answer: 1
     },
     {
-        question: "27. Which attribute changes the numbering style of an <ol>?",
-        options: ["style", "format", "type", "kind"],
+        question: "27. Which attribute changes the numbering style of an ordered list?",
+        options: ["A) style", "B) format", "C) type", "D) kind"],
         answer: 2
     },
     {
         question: "28. Where should a nested list be placed?",
-        options: ["Directly inside <ol> alongside <li>", "Inside a parent <li> element", "Before the opening <ul>", "Inside <dl>"],
+        options: [
+            "A) Directly inside ol",
+            "B) Inside a parent li element",
+            "C) Before ul",
+            "D) Inside dl"
+        ],
         answer: 1
     },
     {
         question: "29. Which tags create a description list?",
-        options: ["<dl>, <dt>, <dd>", "<ul>, <li>, <dd>", "<ol>, <dt>, <li>", "<list>, <term>, <desc>"],
+        options: [
+            "A) <dl>, <dt>, <dd>",
+            "B) <ul>, <li>, <dd>",
+            "C) <ol>, <dt>, <li>",
+            "D) <list>, <term>, <desc>"
+        ],
         answer: 0
     },
     {
         question: "30. Which tag defines a table row?",
-        options: ["<td>", "<th>", "<tr>", "<row>"],
+        options: ["A) <td>", "B) <th>", "C) <tr>", "D) <row>"],
         answer: 2
     },
     {
-        question: "31. Which attribute allows a table cell to span multiple columns?",
-        options: ["rowspan", "colspan", "span", "cellspan"],
+        question: "31. Which attribute spans a cell across columns?",
+        options: ["A) rowspan", "B) colspan", "C) span", "D) cellspan"],
         answer: 1
     },
     {
-        question: "32. Which attribute allows a table cell to span multiple rows?",
-        options: ["colspan", "vspan", "rowspan", "height"],
+        question: "32. Which attribute spans a cell across rows?",
+        options: ["A) colspan", "B) vspan", "C) rowspan", "D) height"],
         answer: 2
     },
     {
-        question: "33. Which <th> attribute improves screen-reader accessibility?",
-        options: ["target", "scope", "rel", "headers-type"],
+        question: "33. Which th attribute improves header accessibility?",
+        options: ["A) target", "B) scope", "C) rel", "D) headers-type"],
         answer: 1
     },
     {
-        question: "34. Which element adds a title directly to a table?",
-        options: ["<title>", "<label>", "<caption>", "<legend>"],
+        question: "34. Which element adds a caption to a table?",
+        options: ["A) <title>", "B) <label>", "C) <caption>", "D) <legend>"],
         answer: 2
     },
     {
-        question: "35. Which elements divide a table into header, body, and footer?",
-        options: ["<head>, <body>, <footer>", "<thead>, <tbody>, <tfoot>", "<thgroup>, <tbgroup>, <tfgroup>", "<top>, <middle>, <bottom>"],
+        question: "35. Which elements divide a table into sections?",
+        options: [
+            "A) <head>, <body>, <footer>",
+            "B) <thead>, <tbody>, <tfoot>",
+            "C) <thgroup>, <tbgroup>, <tfgroup>",
+            "D) <top>, <middle>, <bottom>"
+        ],
         answer: 1
     },
 
     // CHAPTER 4: HTML FORMS
+
     {
-        question: "36. Which <form> attribute specifies where form data is sent?",
-        options: ["method", "target", "action", "enctype"],
+        question: "36. Which form attribute specifies the submission URL?",
+        options: ["A) method", "B) target", "C) action", "D) enctype"],
         answer: 2
     },
     {
-        question: "37. Which HTTP form method appends data to the URL?",
-        options: ["POST", "GET", "PUT", "SEND"],
+        question: "37. Which HTTP method appends form data to the URL?",
+        options: ["A) POST", "B) GET", "C) PUT", "D) SEND"],
         answer: 1
     },
     {
-        question: "38. Which enctype is required for uploading files?",
-        options: ["text/plain", "application/x-www-form-urlencoded", "multipart/form-data", "application/json"],
+        question: "38. Which enctype is required for file uploads?",
+        options: [
+            "A) text/plain",
+            "B) application/x-www-form-urlencoded",
+            "C) multipart/form-data",
+            "D) application/json"
+        ],
         answer: 2
     },
     {
-        question: "39. How do you associate a label with <input id='email'>?",
-        options: ["<label name='email'>", "<label for='email'>", "<label link='email'>", "<label id='email'>"],
+        question: "39. How do you associate a label with input id='email'?",
+        options: [
+            "A) <label name='email'>",
+            "B) <label for='email'>",
+            "C) <label link='email'>",
+            "D) <label id='email'>"
+        ],
         answer: 1
     },
     {
-        question: "40. How do you group radio buttons so only one can be selected?",
-        options: ["Give them the same id", "Give them the same class", "Give them the same name", "Put them in separate forms"],
+        question: "40. How do you group radio buttons?",
+        options: [
+            "A) Give them the same id",
+            "B) Give them the same class",
+            "C) Give them the same name",
+            "D) Put them in separate forms"
+        ],
         answer: 2
     },
     {
         question: "41. What is the default type of a button inside a form?",
-        options: ["button", "reset", "submit", "menu"],
+        options: ["A) button", "B) reset", "C) submit", "D) menu"],
         answer: 2
     },
     {
-        question: "42. Which element groups related options in a dropdown?",
-        options: ["<fieldset>", "<optgroup>", "<datalist>", "<group>"],
+        question: "42. Which element groups options in a select dropdown?",
+        options: [
+            "A) <fieldset>",
+            "B) <optgroup>",
+            "C) <datalist>",
+            "D) <group>"
+        ],
         answer: 1
     },
     {
-        question: "43. Which element creates a multi-line text input?",
-        options: ["<input type='multiline'>", "<textbox>", "<textarea>", "<text>"],
+        question: "43. Which element creates a multiline text input?",
+        options: [
+            "A) <input type='multiline'>",
+            "B) <textbox>",
+            "C) <textarea>",
+            "D) <text>"
+        ],
         answer: 2
     },
     {
-        question: "44. Which attribute specifies a regular expression for input validation?",
-        options: ["regex", "match", "pattern", "validate"],
+        question: "44. Which attribute specifies a regular expression?",
+        options: ["A) regex", "B) match", "C) pattern", "D) validate"],
         answer: 2
     },
     {
-        question: "45. What is the key difference between disabled and readonly?",
-        options: ["Readonly values are submitted; disabled values are not", "Disabled allows typing; readonly does not", "Readonly works on checkboxes; disabled does not", "There is no difference"],
+        question: "45. What is the difference between disabled and readonly?",
+        options: [
+            "A) Readonly values are submitted; disabled values are not",
+            "B) Disabled allows typing",
+            "C) Readonly works on checkboxes only",
+            "D) There is no difference"
+        ],
         answer: 0
     },
     {
-        question: "46. Which element provides predefined suggestions while allowing free text?",
-        options: ["<select>", "<datalist>", "<menu>", "<output>"],
+        question: "46. Which element provides suggestions while allowing free text?",
+        options: [
+            "A) <select>",
+            "B) <datalist>",
+            "C) <menu>",
+            "D) <output>"
+        ],
         answer: 1
     },
     {
         question: "47. Which elements group related form controls with a caption?",
-        options: ["<section> and <h1>", "<fieldset> and <legend>", "<div> and <caption>", "<group> and <label>"],
+        options: [
+            "A) <section> and <h1>",
+            "B) <fieldset> and <legend>",
+            "C) <div> and <caption>",
+            "D) <group> and <label>"
+        ],
         answer: 1
     },
     {
         question: "48. Which input type creates a slider?",
-        options: ["number", "slider", "range", "progress"],
+        options: ["A) number", "B) slider", "C) range", "D) progress"],
         answer: 2
     },
     {
-        question: "49. Which attribute prevents a field from being empty?",
-        options: ["mandatory", "validate", "required", "notnull"],
+        question: "49. Which attribute prevents an empty field submission?",
+        options: ["A) mandatory", "B) validate", "C) required", "D) notnull"],
         answer: 2
     },
     {
         question: "50. Why is server-side validation still necessary?",
-        options: ["HTML5 validation only works in Firefox", "Client-side validation can be bypassed", "HTML5 validation slows the server", "HTML5 validation does not check text inputs"],
+        options: [
+            "A) HTML5 validation only works in Firefox",
+            "B) Client-side validation can be bypassed",
+            "C) HTML5 validation slows the server",
+            "D) HTML5 cannot check text inputs"
+        ],
         answer: 1
     },
 
     // CHAPTER 5: LINKS AND IMAGES
+
     {
-        question: "51. Which <a> attribute specifies the destination URL?",
-        options: ["src", "link", "href", "url"],
+        question: "51. Which attribute specifies a link destination?",
+        options: ["A) src", "B) link", "C) href", "D) url"],
         answer: 2
     },
     {
-        question: "52. Which target value opens a link in a new tab or window?",
-        options: ["_self", "_parent", "_top", "_blank"],
+        question: "52. Which target value opens a link in a new tab?",
+        options: ["A) _self", "B) _parent", "C) _top", "D) _blank"],
         answer: 3
     },
     {
-        question: "53. Why is rel='noopener noreferrer' recommended with target='_blank'?",
-        options: ["It makes links open faster", "It prevents access to window.opener and hides referrer information", "It downloads the linked page", "It underlines the link"],
+        question: "53. Why use rel='noopener noreferrer' with target='_blank'?",
+        options: [
+            "A) It opens links faster",
+            "B) It protects window.opener and hides referrer information",
+            "C) It downloads the linked page",
+            "D) It underlines the link"
+        ],
         answer: 1
     },
     {
-        question: "54. How do you create a link that opens an email client?",
-        options: ["<a href='email:test@example.com'>", "<a href='mailto:test@example.com'>", "<a mail='test@example.com'>", "<a href='send:test@example.com'>"],
+        question: "54. How do you create an email link?",
+        options: [
+            "A) <a href='email:test@example.com'>",
+            "B) <a href='mailto:test@example.com'>",
+            "C) <a mail='test@example.com'>",
+            "D) <a href='send:test@example.com'>"
+        ],
         answer: 1
     },
     {
-        question: "55. What should alt be for a purely decorative image?",
-        options: ["Omit alt completely", "alt='decorative image'", "alt=''", "alt='none'"],
+        question: "55. What alt value is suitable for a decorative image?",
+        options: [
+            "A) Omit alt",
+            "B) alt='decorative image'",
+            "C) alt=''",
+            "D) alt='none'"
+        ],
         answer: 2
     },
     {
-        question: "56. How do width and height attributes improve image display?",
-        options: ["They compress the image", "They reserve space before loading and help prevent layout shifts", "They convert PNG to WebP", "They enable zoom on hover"],
+        question: "56. How do width and height improve image loading experience?",
+        options: [
+            "A) Compress the image",
+            "B) Reserve space and help prevent layout shifts",
+            "C) Convert PNG to WebP",
+            "D) Enable hover zoom"
+        ],
         answer: 1
     },
     {
-        question: "57. Which attributes help the browser choose image resolutions for different screens?",
-        options: ["src and alt", "srcset and sizes", "media and type", "width and scale"],
+        question: "57. Which attributes help select image resolution for screen widths?",
+        options: [
+            "A) src and alt",
+            "B) srcset and sizes",
+            "C) media and type",
+            "D) width and scale"
+        ],
         answer: 1
     },
     {
-        question: "58. Which element is required inside <picture> as the fallback image?",
-        options: ["<source>", "<figure>", "<img>", "<canvas>"],
+        question: "58. Which element is required inside picture as the fallback image?",
+        options: ["A) <source>", "B) <figure>", "C) <img>", "D) <canvas>"],
         answer: 2
     },
     {
         question: "59. What does loading='lazy' do?",
-        options: ["Reduces image quality", "Defers loading until the image is near the viewport", "Loads the image before CSS", "Converts the image to grayscale"],
+        options: [
+            "A) Reduces image quality",
+            "B) Delays loading until the image is near the viewport",
+            "C) Loads before CSS",
+            "D) Converts the image to grayscale"
+        ],
         answer: 1
     },
     {
-        question: "60. Which image format is vector-based and scales without losing sharpness?",
-        options: ["JPEG", "PNG", "WebP", "SVG"],
+        question: "60. Which image format is vector-based?",
+        options: ["A) JPEG", "B) PNG", "C) WebP", "D) SVG"],
         answer: 3
     },
 
     // CHAPTER 6: HTML5
+
     {
-        question: "61. Which semantic element represents the dominant unique content of a page?",
-        options: ["<section>", "<article>", "<main>", "<aside>"],
+        question: "61. Which element represents the dominant unique page content?",
+        options: ["A) <section>", "B) <article>", "C) <main>", "D) <aside>"],
         answer: 2
     },
     {
-        question: "62. Which element represents self-contained content like a blog post?",
-        options: ["<aside>", "<article>", "<nav>", "<div>"],
+        question: "62. Which element represents self-contained content?",
+        options: ["A) <aside>", "B) <article>", "C) <nav>", "D) <div>"],
         answer: 1
     },
     {
-        question: "63. Which element adds subtitles or captions to video or audio?",
-        options: ["<caption>", "<subtitle>", "<track>", "<source>"],
+        question: "63. Which element adds subtitles to video or audio?",
+        options: ["A) <caption>", "B) <subtitle>", "C) <track>", "D) <source>"],
         answer: 2
     },
     {
-        question: "64. How does <canvas> differ from <svg>?",
-        options: ["Canvas draws bitmap graphics using JavaScript; SVG uses scalable vector elements", "SVG cannot be styled with CSS", "Canvas does not require JavaScript", "SVG only supports black and white"],
+        question: "64. How does canvas differ from SVG?",
+        options: [
+            "A) Canvas draws bitmap graphics via JavaScript; SVG uses scalable vector elements",
+            "B) SVG cannot use CSS",
+            "C) Canvas does not require JavaScript for drawing",
+            "D) SVG only supports black and white"
+        ],
         answer: 0
     },
     {
         question: "65. How do you access data-product-id='99' using dataset?",
-        options: ["element.dataset.product-id", "element.dataset.productId", "element.dataset['data-product-id']", "element.data.productId"],
+        options: [
+            "A) element.dataset.product-id",
+            "B) element.dataset.productId",
+            "C) element.dataset['data-product-id']",
+            "D) element.data.productId"
+        ],
         answer: 1
     },
     {
-        question: "66. Which Web Storage object persists after the browser is closed?",
-        options: ["sessionStorage", "tempStorage", "localStorage", "tabStorage"],
+        question: "66. Which storage persists after closing the browser?",
+        options: [
+            "A) sessionStorage",
+            "B) tempStorage",
+            "C) localStorage",
+            "D) tabStorage"
+        ],
         answer: 2
     },
     {
-        question: "67. Which elements create a native collapsible disclosure widget?",
-        options: ["<accordion> and <title>", "<details> and <summary>", "<dialog> and <header>", "<collapse> and <label>"],
+        question: "67. Which pair creates a native collapsible disclosure widget?",
+        options: [
+            "A) <accordion> and <title>",
+            "B) <details> and <summary>",
+            "C) <dialog> and <header>",
+            "D) <collapse> and <label>"
+        ],
         answer: 1
     },
     {
         question: "68. Which element represents a scalar measurement within a known range?",
-        options: ["<progress>", "<meter>", "<time>", "<mark>"],
+        options: ["A) <progress>", "B) <meter>", "C) <time>", "D) <mark>"],
         answer: 1
     },
     {
-        question: "69. What happens to content inside <template> when the page first loads?",
-        options: ["It renders at the bottom", "It is not rendered until cloned and inserted using JavaScript", "It repeats automatically", "It is sent to the server as JSON"],
+        question: "69. What happens to template content when the page first loads?",
+        options: [
+            "A) It renders at the bottom",
+            "B) It is inert until cloned and inserted",
+            "C) It repeats 10 times",
+            "D) It is sent as JSON"
+        ],
         answer: 1
     },
     {
-        question: "70. Which HTML5 element provides native modal and non-modal dialogs?",
-        options: ["<popup>", "<modal>", "<dialog>", "<alert>"],
+        question: "70. Which element provides native dialog functionality?",
+        options: ["A) <popup>", "B) <modal>", "C) <dialog>", "D) <alert>"],
         answer: 2
     }
+
 ];
+
+// ======================================
+// GET HTML ELEMENTS
+// ======================================
+
+const quiz = document.getElementById("quiz");
+const form = document.getElementById("quizForm");
+const result = document.getElementById("result");
+const retry = document.getElementById("retry");
+
+// ======================================
+// LOAD QUESTIONS
+// ======================================
+
+function loadQuiz() {
+
+    quiz.innerHTML = "";
+
+    questions.forEach((q, index) => {
+
+        let html = `
+            <div class="question">
+                <h3>${q.question}</h3>
+        `;
+
+        q.options.forEach((option, i) => {
+
+            html += `
+                <label class="option" id="option${index}_${i}">
+                    <input
+                        type="radio"
+                        name="question${index}"
+                        value="${i}"
+                    >
+                    ${option}
+                </label>
+            `;
+
+        });
+
+        html += `
+            <div id="feedback${index}"></div>
+            </div>
+        `;
+
+        quiz.innerHTML += html;
+
+    });
+
+}
+
+// ======================================
+// SUBMIT EXAMINATION
+// ======================================
+
+form.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let score = 0;
+    let answered = 0;
+
+    // Check whether all questions are answered
+
+    questions.forEach((q, index) => {
+
+        const selected = document.querySelector(
+            `input[name="question${index}"]:checked`
+        );
+
+        if (selected) {
+            answered++;
+        }
+
+    });
+
+    if (answered !== questions.length) {
+
+        result.innerHTML =
+            `Please answer all questions! You answered ${answered} of ${questions.length}.`;
+
+        return;
+
+    }
+
+    // Check answers
+
+    questions.forEach((q, index) => {
+
+        const selected = document.querySelector(
+            `input[name="question${index}"]:checked`
+        );
+
+        const userAnswer = Number(selected.value);
+
+        const feedback = document.getElementById(
+            `feedback${index}`
+        );
+
+        if (userAnswer === q.answer) {
+
+            score++;
+
+            feedback.innerHTML =
+                "<p class='correct'>Correct!</p>";
+
+        } else {
+
+            feedback.innerHTML = `
+                <p class="incorrect">Incorrect!</p>
+                Correct answer: ${q.options[q.answer]}
+            `;
+
+        }
+
+        // Highlight correct answer
+
+        document.getElementById(
+            `option${index}_${q.answer}`
+        ).classList.add("correct");
+
+        // Highlight user's wrong answer
+
+        if (userAnswer !== q.answer) {
+
+            document.getElementById(
+                `option${index}_${userAnswer}`
+            ).classList.add("incorrect");
+
+        }
+
+    });
+
+    // Calculate percentage
+
+    const percentage = (score / questions.length) * 100;
+
+    // Display result
+
+    result.innerHTML = `
+        <h2>Examination Result</h2>
+        <p>Your Score: ${score}/${questions.length}</p>
+        <p>Percentage: ${percentage.toFixed(2)}%</p>
+    `;
+
+    // Disable inputs after submission
+
+    document.querySelectorAll("input").forEach(input => {
+        input.disabled = true;
+    });
+
+    form.querySelector("button").disabled = true;
+
+    // Show Try Again button
+
+    retry.hidden = false;
+
+});
+
+// ======================================
+// RESTART EXAMINATION
+// ======================================
+
+function restartQuiz() {
+
+    result.innerHTML = "";
+
+    retry.hidden = true;
+
+    form.querySelector("button").disabled = false;
+
+    loadQuiz();
+
+}
+
+// ======================================
+// START QUIZ
+// ======================================
+
+loadQuiz();
