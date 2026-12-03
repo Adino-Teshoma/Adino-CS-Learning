@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Online Examination</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>HTML Online Examination</h1>
+        <p>Choose the correct answer.</p>
+
+        <form id="quizForm">
+
+            <div id="quiz"></div>
+
+            <button type="submit">Submit Answers</button>
+
+        </form>
+
+        <div id="result"></div>
+
+        <button id="retry" onclick="restartQuiz()" hidden>
+            Try Again
+        </button>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
