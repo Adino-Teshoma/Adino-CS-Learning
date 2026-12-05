@@ -1,24 +1,18 @@
-# Java Programming
+## Online Examinations
 
-Welcome to my Java programming learning journey.
+### Java Online Examination
 
-## My Projects
+Practice Java programming through chapter-based online examinations.
 
-1. Grade Student and CGPA Calculator
-2. Scientific Calculator
-3. Banking System
-4. Java Applets
+1. [Java Online Examination](https://adino-teshoma.github.io/Adino-CS-Learning/Java/Quiz/)
 
-## Topics I Am Learning
+   - Chapter 1 Examination
+   - Chapter 2 Examination
 
-- Variables and Data Types
-- Operators
-- Conditional Statements
-- Loops
-- Arrays
-- Methods
-- Object-Oriented Programming
+### HTML Online Examination
 
-## Created By
+1. [HTML Online Examination](https://adino-teshoma.github.io/Adino-CS-Learning/HTML/Quizzes/HTML-Quiz/)
 
-Adino Teshoma
+### Automata & Complexity Theory
+
+1. [Automata & Complexity Theory Examination](https://adino-teshoma.github.io/Adino-CS-Learning/Automata-Complexity-Theory/)
