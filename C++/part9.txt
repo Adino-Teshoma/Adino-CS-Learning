@@ -1,0 +1,20 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string s;
+    cout << "Enter a word: ";
+    cin >> s;
+
+    bool palindrome = true;
+    int left = 0, right = s.length() - 1;
+    while (left < right) {
+        if (s[left++] != s[right--]) {
+            palindrome = false;
+            break;
+        }
+    }
+    cout << s << (palindrome ? " is a Palindrome." : " is Not a Palindrome.") << endl;
+    return 0;
+}
