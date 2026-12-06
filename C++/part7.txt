@@ -1,0 +1,17 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    int terms, t1 = 0, t2 = 1;
+    cout << "Number of terms: ";
+    cin >> terms;
+
+    for (int i = 1; i <= terms; ++i) {
+        cout << t1 << " ";
+        int next = t1 + t2;
+        t1 = t2;
+        t2 = next;
+    }
+    cout << endl;
+    return 0;
+}
