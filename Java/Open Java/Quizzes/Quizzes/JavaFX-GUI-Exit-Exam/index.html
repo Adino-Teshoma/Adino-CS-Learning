@@ -1,88 +1,138 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>JavaFX GUI - Exit Examination</title>
-  <link rel="stylesheet" href="style.css">
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JavaFX GUI Exit Examination - Chapter 3</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main class="app">
+  <div class="app">
+
     <header class="hero">
-      <div class="eyebrow">CoSc • Java GUI Using JavaFX</div>
-      <h1>JavaFX Exit Examination</h1>
-      <p>60 multiple-choice questions · 120 minutes · Review every answer</p>
+      <div class="eyebrow">Chapter 3 Assessment</div>
+      <h1>JavaFX GUI Exit Examination</h1>
+      <p>Interactive multiple-choice examination covering JavaFX architecture, layouts, controls, events, shapes, bindings, and animations.</p>
     </header>
 
+    <!-- INTRO PANEL -->
     <section id="intro" class="panel intro">
-      <h2>Examination Instructions</h2>
+      <h2>Exam Overview</h2>
       <ul>
-        <li><strong>60 questions:</strong> 20 Easy, 20 Medium, and 20 Hard &amp; Conceptual.</li>
-        <li><strong>Time limit:</strong> 120 minutes. The exam submits automatically when time reaches zero.</li>
-        <li>Select one answer for each question. You may change your answer at any time before submission.</li>
-        <li>Use <strong>Previous</strong> and <strong>Next</strong> to move between questions.</li>
-        <li>Your score is calculated out of 60 and as a percentage.</li>
-        <li>After submission, the answer review is mandatory and shows your choice, the correct answer, and an explanation.</li>
+        <li>60 multiple-choice questions across Easy, Medium, and Hard &amp; Conceptual levels.</li>
+        <li>120-minute countdown timer with automatic submission when time expires.</li>
+        <li>Full answer review with explanations displayed after submission.</li>
       </ul>
+
       <div class="distribution">
-        <span>20 Easy</span><span>20 Medium</span><span>20 Hard &amp; Conceptual</span>
+        <span>20 Easy</span>
+        <span>20 Medium</span>
+        <span>20 Hard &amp; Conceptual</span>
+        <span>60 Questions Total</span>
       </div>
-      <button id="startBtn" class="primary">Start Examination</button>
+
+      <button id="startBtn" class="primary" type="button">Start Examination</button>
     </section>
 
+    <!-- EXAM SCREEN -->
     <section id="exam" class="hidden">
       <div class="statusbar">
-        <div><span class="muted">Time remaining</span><strong id="timer" class="timer">120:00</strong></div>
-        <div><span class="muted">Answered</span><strong id="answeredCount">0 / 60</strong></div>
-        <div><span class="muted">Question</span><strong id="questionCount">1 / 60</strong></div>
+        <div>
+          <span class="muted">Answered</span>
+          <strong id="answeredCount">0 / 60</strong>
+        </div>
+        <div>
+          <span class="muted">Time Remaining</span>
+          <strong id="timer" class="timer">120:00</strong>
+        </div>
+        <div>
+          <span class="muted">Question</span>
+          <strong id="questionCount">1 / 60</strong>
+        </div>
       </div>
-      <div class="progress-track"><div id="progressBar"></div></div>
-      <div class="panel question-panel">
+
+      <div class="progress-track">
+        <div id="progressBar"></div>
+      </div>
+
+      <main class="panel question-panel">
         <div class="question-meta">
+          <strong id="questionNumber">Question 1</strong>
           <span id="levelTag" class="level-tag">EASY</span>
-          <span id="questionNumber" class="muted">Question 1</span>
         </div>
-        <h2 id="questionText"></h2>
+
+        <div id="questionText"></div>
         <div id="options" class="options"></div>
+
         <div class="navigation">
-          <button id="previousBtn" class="secondary">← Previous</button>
-          <button id="nextBtn" class="primary">Next →</button>
+          <button id="previousBtn" class="secondary" type="button">Previous</button>
+          <button id="nextBtn" class="primary" type="button">Next</button>
         </div>
-      </div>
-      <div class="panel question-map-panel">
-        <div class="map-heading"><h3>Question Navigator</h3><span class="muted">Green = answered</span></div>
+      </main>
+
+      <aside class="panel question-map-panel">
+        <div class="map-heading">
+          <h3>Question Map</h3>
+          <span class="muted">Click any number to jump</span>
+        </div>
         <div id="questionMap" class="question-map"></div>
-      </div>
+      </aside>
+
       <div class="submit-area">
-        <p id="unansweredNotice">You have not answered all questions yet.</p>
-        <button id="submitBtn" class="submit">Submit Examination</button>
+        <p id="unansweredNotice">60 question(s) unanswered. You can still submit, but unanswered questions receive no marks.</p>
+        <button id="submitBtn" class="submit" type="button">Submit Examination</button>
       </div>
     </section>
 
+    <!-- RESULTS SCREEN -->
     <section id="results" class="hidden">
       <div class="panel result-panel">
-        <div class="eyebrow">Examination completed</div>
-        <h2>Your Result</h2>
-        <div class="score-ring"><strong id="scorePercent">0%</strong><span>Score</span></div>
-        <div class="score-summary">
-          <div><strong id="scoreFraction">0 / 60</strong><span>Correct answers</span></div>
-          <div><strong id="correctTotal">0</strong><span>Correct</span></div>
-          <div><strong id="wrongTotal">0</strong><span>Incorrect</span></div>
-          <div><strong id="unansweredTotal">0</strong><span>Unanswered</span></div>
+        <h2>Examination Results</h2>
+        <div class="score-ring">
+          <strong id="scorePercent">0%</strong>
+          <span id="scoreFraction">0 / 60</span>
         </div>
-        <p id="resultMessage"></p>
+        <p id="resultMessage" class="muted"></p>
+
+        <div class="score-summary">
+          <div>
+            <strong id="correctTotal">0</strong>
+            <span>Correct</span>
+          </div>
+          <div>
+            <strong id="wrongTotal">0</strong>
+            <span>Incorrect</span>
+          </div>
+          <div>
+            <strong id="unansweredTotal">0</strong>
+            <span>Unanswered</span>
+          </div>
+          <div>
+            <strong>60</strong>
+            <span>Total</span>
+          </div>
+        </div>
       </div>
+
       <div class="review-heading">
-        <div><h2>Mandatory Answer Review</h2><p>Review every question to see whether your answer was correct.</p></div>
-        <span id="reviewProgress" class="review-count">0 / 60 reviewed</span>
+        <div>
+          <h2>Mandatory Question Review</h2>
+          <p>Every question, selected response, correct answer, and explanation.</p>
+        </div>
+        <strong id="reviewProgress" class="review-count">0 / 60 reviewed</strong>
       </div>
-      <div id="reviewList" class="review-list"></div>
-      <button id="backToTopBtn" class="secondary back-top">Back to top ↑</button>
+
+      <div id="reviewList"></div>
+
+      <button id="backToTopBtn" class="secondary back-top" type="button">Back to Top</button>
     </section>
-    <footer>Prepared from Chapter 3: Java GUI Using JavaFX</footer>
-  </main>
+
+    <footer>
+      JavaFX GUI Exit Examination &bull; Chapter 3
+    </footer>
+
+  </div>
+
   <script src="script.js"></script>
 </body>
 </html>
-
