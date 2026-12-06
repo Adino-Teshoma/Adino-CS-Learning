@@ -1,1 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JavaFX GUI Exit Examination - Chapter 3</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
 
+    <!-- INTRO SCREEN -->
+    <section id="intro" class="card">
+      <h1>JavaFX GUI Exit Examination</h1>
+      <p>Chapter 3 &mdash; Comprehensive Assessment on JavaFX Architecture, Layouts, Controls, Events, Shapes, Bindings, and Animations.</p>
+
+      <div class="exam-meta">
+        <div class="meta-box">
+          <strong>60</strong>
+          <span>Questions</span>
+        </div>
+        <div class="meta-box">
+          <strong>120 Min</strong>
+          <span>Duration</span>
+        </div>
+        <div class="meta-box">
+          <strong>MCQ</strong>
+          <span>Auto-Graded</span>
+        </div>
+      </div>
+
+      <button id="startBtn" class="btn-primary" type="button">Start Examination</button>
+    </section>
+
+    <!-- EXAM SCREEN -->
+    <section id="exam" class="hidden">
+      <div class="card exam-header">
+        <div>
+          <strong>JavaFX GUI Exit Exam &mdash; Chapter 3</strong>
+          <div class="progress-track">
+            <div id="progressBar"></div>
+          </div>
+        </div>
+
+        <div class="status-group">
+          <div class="stat-pill">Answered: <strong id="answeredCount">0 / 60</strong></div>
+          <div class="stat-pill">Time Left: <strong id="timer">120:00</strong></div>
+          <button id="submitBtn" class="btn-submit" type="button">Submit Exam</button>
+        </div>
+      </div>
+
+      <div class="exam-grid">
+        <main class="card">
+          <div class="question-meta">
+            <div>
+              <span id="questionNumber">Question 1</span>
+              <span id="levelTag">EASY</span>
+            </div>
+            <span id="questionCount">1 / 60</span>
+          </div>
+
+          <div id="questionText"></div>
+          <div id="options"></div>
+
+          <div class="nav-actions">
+            <button id="previousBtn" class="btn-secondary" type="button">&larr; Previous</button>
+            <button id="nextBtn" class="btn-primary" type="button">Next &rarr;</button>
+          </div>
+
+          <p id="unansweredNotice"></p>
+        </main>
+
+        <aside class="card sidebar">
+          <h2>Question Navigator</h2>
+          <div id="questionMap"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- RESULTS SCREEN -->
+    <section id="results" class="hidden">
+      <div class="card score-summary">
+        <h2>Examination Results</h2>
+        <div id="scorePercent">0%</div>
+        <p id="resultMessage"></p>
+
+        <div class="stats-row">
+          <div class="meta-box">
+            <strong id="scoreFraction">0 / 60</strong>
+            <span>Score</span>
+          </div>
+          <div class="meta-box">
+            <strong id="correctTotal">0</strong>
+            <span>Correct</span>
+          </div>
+          <div class="meta-box">
+            <strong id="wrongTotal">0</strong>
+            <span>Incorrect</span>
+          </div>
+          <div class="meta-box">
+            <strong id="unansweredTotal">0</strong>
+            <span>Unanswered</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="review-header">
+          <h2>Answer Review &amp; Explanations</h2>
+          <span id="reviewProgress">0 / 60 reviewed</span>
+        </div>
+        <div id="reviewList"></div>
+
+        <div class="footer-actions">
+          <button id="backToTopBtn" class="btn-secondary" type="button">Back to Top</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
