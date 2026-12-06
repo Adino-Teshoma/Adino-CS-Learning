@@ -1,0 +1,148 @@
+#include <iostream>   // For cin and cout
+#include <iomanip>    // For fixed and setprecision formatting
+#include <string>     // For std::string and getline
+#include <vector>     // For dynamic arrays (std::vector)
+#include <limits>     // For clearing invalid input from cin
+
+using namespace std;
+
+// Struct to store data for one course
+struct Course {
+    string name;
+    double credits;
+    double score;
+    string letterGrade;
+    double gradePoint;
+};
+
+// Converts a numeric score (0-100) into a letter grade
+string getLetterGrade(double score) {
+    if (score >= 90.0) return "A";
+    if (score >= 85.0) return "A-";
+    if (score >= 80.0) return "B+";
+    if (score >= 75.0) return "B";
+    if (score >= 70.0) return "B-";
+    if (score >= 65.0) return "C+";
+    if (score >= 60.0) return "C";
+    if (score >= 50.0) return "D";
+    return "F";
+}
+
+// Converts a numeric score (0-100) into a 4.0-scale grade point
+double getGradePoint(double score) {
+    if (score >= 90.0) return 4.0;
+    if (score >= 85.0) return 3.75;
+    if (score >= 80.0) return 3.5;
+    if (score >= 75.0) return 3.0;
+    if (score >= 70.0) return 2.75;
+    if (score >= 65.0) return 2.5;
+    if (score >= 60.0) return 2.0;
+    if (score >= 50.0) return 1.0;
+    return 0.0;
+}
+
+// Reads a valid number within [minVal, maxVal] and handles non-numeric input
+double readValidatedDouble(const string& prompt, double minVal, double maxVal) {
+    double value;
+    while (true) {
+        cout << prompt;
+        if (cin >> value && value >= minVal && value <= maxVal) {
+            cin.ignore(numeric_limits<streamsize>::max(), '\n'); // Discard rest of line
+            return value;
+        }
+        cout << "Invalid input. Enter a number between " << minVal << " and " << maxVal << ".\n";
+        cin.clear(); // Reset error flags
+        cin.ignore(numeric_limits<streamsize>::max(), '\n'); // Clear bad input
+    }
+}
+
+int main() {
+    int numCourses = 0;
+
+    cout << "========================================\n";
+    cout << "   STUDENT GRADE & GPA CALCULATOR       \n";
+    cout << "========================================\n";
+
+    // Ask how many courses the student took (at least 1)
+    while (true) {
+        cout << "Enter number of courses: ";
+        if (cin >> numCourses && numCourses > 0) {
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            break;
+        }
+        cout << "Please enter a whole number greater than 0.\n";
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    }
+
+    vector<Course> courses(numCourses);
+    double totalCredits = 0.0;
+    double totalQualityPoints = 0.0;
+    double totalScore = 0.0;
+
+    // Collect course details one by one
+    for (int i = 0; i < numCourses; ++i) {
+        cout << "\n--- Course " << (i + 1) << " ---\n";
+
+        cout << "Course name: ";
+        getline(cin, courses[i].name);
+        if (courses[i].name.empty()) {
+            courses[i].name = "Course " + to_string(i + 1);
+        }
+
+        courses[i].credits = readValidatedDouble("Credit hours (0.5 - 10): ", 0.5, 10.0);
+        courses[i].score = readValidatedDouble("Score out of 100 (0 - 100): ", 0.0, 100.0);
+
+        courses[i].letterGrade = getLetterGrade(courses[i].score);
+        courses[i].gradePoint = getGradePoint(courses[i].score);
+
+        // Accumulate totals for average score and weighted GPA
+        totalScore += courses[i].score;
+        totalCredits += courses[i].credits;
+        totalQualityPoints += courses[i].credits * courses[i].gradePoint;
+    }
+
+    double averageScore = totalScore / numCourses;
+    double gpa = (totalCredits > 0.0) ? (totalQualityPoints / totalCredits) : 0.0;
+
+    // Determine academic standing
+    string standing;
+    if (gpa >= 3.75) {
+        standing = "First Class with Distinction";
+    } else if (gpa >= 3.00) {
+        standing = "Good Standing (Pass)";
+    } else if (gpa >= 2.00) {
+        standing = "Satisfactory (Pass)";
+    } else {
+        standing = "Academic Warning / Below 2.00";
+    }
+
+    // Print summary report
+    cout << "\n========================================\n";
+    cout << "           GRADE & GPA REPORT           \n";
+    cout << "========================================\n";
+    cout << left << setw(20) << "Course"
+         << right << setw(8) << "Credits"
+         << setw(8) << "Score"
+         << setw(8) << "Grade"
+         << setw(8) << "GP" << "\n";
+    cout << "----------------------------------------\n";
+
+    cout << fixed << setprecision(2);
+    for (const Course& c : courses) {
+        cout << left << setw(20) << c.name.substr(0, 19)
+             << right << setw(8) << c.credits
+             << setw(8) << c.score
+             << setw(8) << c.letterGrade
+             << setw(8) << c.gradePoint << "\n";
+    }
+
+    cout << "----------------------------------------\n";
+    cout << "Total Credits : " << totalCredits << "\n";
+    cout << "Average Score : " << averageScore << "%\n";
+    cout << "Semester GPA  : " << gpa << " / 4.00\n";
+    cout << "Standing      : " << standing << "\n";
+    cout << "========================================\n";
+
+    return 0;
+}
