@@ -1,0 +1,22 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Student {
+private:
+    string name;
+    double gpa;
+
+public:
+    Student(string n, double g) : name(n), gpa(g) {}
+
+    void display() const {
+        cout << "Student: " << name << " | GPA: " << gpa << endl;
+    }
+};
+
+int main() {
+    Student s1("Adino", 3.85);
+    s1.display();
+    return 0;
+}
