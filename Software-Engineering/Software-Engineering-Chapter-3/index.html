@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Software Engineering Chapter 3 Requirements Elicitation online examination">
+  <title>Software Engineering - Chapter 3 Examination</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">ADINO.T <span>CS EXAMINATION</span></div>
+    <div class="course">Software Engineering · CoSc3061</div>
+  </header>
+  <main class="container">
+    <section class="intro" id="intro">
+      <p class="eyebrow">EXIT EXAMINATION PRACTICE</p>
+      <h1>Chapter 3: Requirements Elicitation</h1>
+      <p class="lead">50 conceptual multiple-choice questions covering Sections 3.1–3.4.</p>
+      <div class="info-grid">
+        <div><strong>50</strong><span>Questions</span></div><div><strong>100</strong><span>Total marks</span></div>
+        <div><strong>2</strong><span>Marks each</span></div><div><strong>50%</strong><span>Practice pass mark</span></div>
+      </div>
+      <ul class="instructions">
+        <li>Choose one answer for each question.</li><li>Use Previous and Next to move between questions.</li>
+        <li>You can change answers before final submission.</li><li>Use Review Answers before submitting.</li>
+      </ul>
+      <button class="btn primary" id="startBtn">Start Examination</button>
+    </section>
+
+    <section class="exam hidden" id="exam">
+      <div class="exam-top"><div><p class="eyebrow">CHAPTER 3 · REQUIREMENTS ELICITATION</p><h2 id="questionCounter">Question 1 of 50</h2></div>
+        <div class="marks">2 marks <span>per question</span></div></div>
+      <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+      <div class="progress-label"><span id="progressText">0 of 50 answered</span><span id="progressPercent">0%</span></div>
+      <article class="question-card"><p class="question-number" id="questionNumber">QUESTION 01</p>
+        <h3 id="questionText"></h3><div class="options" id="options"></div></article>
+      <div class="navigation"><button class="btn secondary" id="previousBtn">← Previous</button>
+        <button class="btn secondary" id="reviewBtn">Review Answers</button><button class="btn primary" id="nextBtn">Next →</button></div>
+      <p class="keyboard-help">Your selected answer is kept when you move between questions.</p>
+    </section>
+
+    <section class="review hidden" id="review">
+      <p class="eyebrow">BEFORE FINAL SUBMISSION</p><h2>Review Your Answers</h2>
+      <p class="lead" id="reviewSummary"></p><div class="review-grid" id="reviewGrid"></div>
+      <div class="navigation"><button class="btn secondary" id="backToExamBtn">← Back to Questions</button>
+        <button class="btn primary" id="submitBtn">Submit Final Answers</button></div>
+      <p class="small-note">You can return to any question and change your selection before submitting.</p>
+    </section>
+
+    <section class="result hidden" id="result">
+      <p class="eyebrow">EXAMINATION COMPLETED</p><h2>Your Examination Result</h2>
+      <div class="score-panel"><div class="score-circle"><strong id="scorePercent">0%</strong><span>YOUR SCORE</span></div>
+        <div class="score-details"><p><strong id="scoreMarks">0 / 100</strong><span> Total marks</span></p>
+          <p><strong id="correctCount">0</strong><span> Correct answers</span></p><p><strong id="wrongCount">0</strong><span> Incorrect answers</span></p>
+          <p><strong id="passStatus">—</strong><span> Practice result (50% pass mark)</span></p></div></div>
+      <h3 class="review-heading">Answer Review and Explanations</h3><div id="answerReview" class="answer-review"></div>
+      <button class="btn primary retake-btn" id="retakeBtn">Try Again</button>
+    </section>
+    <footer>Study carefully · Understand the concept · Practice consistently</footer>
+  </main>
+</body>
+</html>
